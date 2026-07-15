@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Birthday Surprise</title>
+    <style>
+        body { text-align: center; font-family: sans-serif; background: #ffe6f0; }
+        .page { display: none; padding: 50px; }
+        .active { display: block; }
+        button { padding: 15px 30px; font-size: 18px; cursor: pointer; background: #ff4d94; color: white; border: none; border-radius: 20px; }
+        img { width: 200px; }
+    </style>
+</head>
+<body>
+
+    <div id="p1" class="page active">
+        <img src="cake.png" alt="cake">
+        <h1>Loading your birthday surprise...</h1>
+    </div>
+
+    <div id="p2" class="page">
+        <img src="eyes.png" alt="eyes">
+        <p>A cutie pie was born today, 19 year’s age</p>
+        <button onclick="showPage('p3')">Start the surprise</button>
+    </div>
+
+    <div id="p3" class="page">
+        <img id="candleImg" src="candle_on.png" alt="candle">
+        <br><br>
+        <button onclick="blowCandle()">Blow the candle</button>
+        <h1 id="hbText" style="display:none;">Happy Birthday Batool Jan! 🎂</h1>
+    </div>
+
+    <div id="p4" class="page">
+        <h1>Happy Birthday Batool Jan!</h1>
+        <p>Tum jiyo hazaron saal! ✨💖🎈🎊 Bohat saari duaein tumhare liye!</p>
+        <button onclick="window.location.reload()">Reset</button>
+    </div>
+
+    <script>
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        // Page 1 automatic transition
+        setTimeout(() => showPage('p2'), 3000);
+
+        function blowCandle() {
+            document.getElementById('candleImg').src = 'candle_off.png';
+            document.getElementById('hbText').style.display = 'block';
+            setTimeout(() => showPage('p4'), 2000);
+        }
+    </script>
+</body>
+</html>
